@@ -4,13 +4,14 @@ import type { Song } from "@/lib/studio/types";
 import { PanelHead } from "./bits";
 import { useLyricLink } from "./lyric-link";
 
-type Target = "obs" | "prism" | "samtale" | "direkte";
+type Target = "obs" | "prism" | "flere" | "samtale" | "direkte";
 
 const TARGETS: { id: Target; label: string; text: string }[] = [
   { id: "obs", label: "OBS Studio", text: "Teksten som et gjennomsiktig lag oppå kameraet ditt." },
   { id: "prism", label: "Prism", text: "Samme lag på telefon eller PC. Prism tar skjermen og sender." },
+  { id: "flere", label: "Seks til åtte kanaler", text: "Samme bilde til flere steder på én gang. Bondova Studios sender ikke." },
   { id: "samtale", label: "Videosamtale", text: "Meet, Zoom eller Discord. Teksten kan ligge oppå samtalen." },
-  { id: "direkte", label: "Direkte", text: "YouTube og andre. OBS eller Prism sender. ThorBragi gjør det ikke." },
+  { id: "direkte", label: "Én kanal", text: "YouTube eller ett annet sted. OBS eller Prism sender." },
 ];
 
 export function KoblePanel({ song }: { song: Song }) {
@@ -46,8 +47,8 @@ export function KoblePanel({ song }: { song: Song }) {
     const pip = await api.requestWindow({ width: 640, height: 320 });
     const body = pip.document.body;
     body.style.margin = "0";
-    body.style.background = "#0a1128";
-    body.style.color = "#f4efea";
+    body.style.background = "#100c09";
+    body.style.color = "#f3eadf";
     body.style.fontFamily = "sans-serif";
     body.style.height = "100vh";
     body.style.display = "flex";
@@ -56,7 +57,7 @@ export function KoblePanel({ song }: { song: Song }) {
     body.style.padding = "24px";
     const title = pip.document.createElement("p");
     title.style.margin = "0";
-    title.style.color = "#2ec8e6";
+    title.style.color = "#e4a23a";
     title.style.letterSpacing = "0.14em";
     title.style.textTransform = "uppercase";
     title.style.fontSize = "14px";
@@ -80,7 +81,7 @@ export function KoblePanel({ song }: { song: Song }) {
     <section>
       <PanelHead
         title="Koble bilde"
-        lede="OBS, Prism og videosamtale tar imot et bilde. ThorBragi gir dem teksten og tittelen. Selve sendingen gjør de."
+        lede="OBS eller Prism sender. Bondova Studios gir dem teksten. Seks til åtte kanaler bruker samme tekstlag."
       />
       <div className="grid gap-2">
         {TARGETS.map((item) => {
@@ -117,6 +118,22 @@ export function KoblePanel({ song }: { song: Song }) {
           <li>I Prism: ta skjermen, ikke bare kameraet. Da følger teksten med.</li>
         </ol>
       ) : null}
+      {target === "flere" ? (
+        <>
+        <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">
+          <li>Ett tekstlag. Åpne bildet, eller kopier tekstlaget inn i OBS. Det samme laget følger med til alle kanalene.</li>
+          <li>Bruk 1080, ikke 4K. Seks til åtte bilder i 4K får ikke plass på en vanlig linje.</li>
+          <li>I OBS: Docks, Multiple output. Tillegget heter obs-multi-rtmp, og det er gratis. Den første kanalen kan ligge i Innstillinger, Stream.</li>
+          <li>Add target, én gang per ekstra kanal. Protocol RTMP. Server i ett felt, strømnøkkel i et annet. Ikke del nøkkelen.</li>
+          <li>Output: Reuse the streaming encoder as OBS. Huk av Sync start with OBS og Sync stop with OBS. Enabled skal stå på.</li>
+          <li>Legg inn til du har seks, sju eller åtte. Trykk Start all.</li>
+          <li>Prism stopper på seks, og samtidig sending der krever PRISM Plus. Sju og åtte tar OBS-tillegget.</li>
+          <li>Er opplastingen treg, send én gang til en tjeneste som kopierer videre. Da brukes linjen én gang, ikke én gang per kanal.</li>
+          <li>Lyd og bilde rettes ett sted. Høyreklikk lydkilden, Advanced Audio Properties, Sync Offset. Alle kanalene får samme tall.</li>
+        </ol>
+        <p className="mt-3 text-sm text-muted">Seks kanaler på 6 Mbit er omtrent 36 Mbit opp. Åtte er omtrent 48. Én kopi-tjeneste bruker bare den ene kanalens bitrate.</p>
+        </>
+      ) : null}
       {target === "samtale" ? (
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">
           <li>Åpne bildet. Det er det de skal se.</li>
@@ -128,7 +145,7 @@ export function KoblePanel({ song }: { song: Song }) {
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">
           <li>Koble teksten til OBS eller Prism, som over.</li>
           <li>Der velger du YouTube eller en annen kanal og trykker send.</li>
-          <li>ThorBragi ber ikke om strømmenøkkel, og sender ikke selv.</li>
+          <li>Bondova Studios ber ikke om strømmenøkkel, og sender ikke selv.</li>
         </ol>
       ) : null}
 

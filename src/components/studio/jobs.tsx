@@ -41,7 +41,7 @@ export const JOBS: Job[] = [
   { id: "prov", title: "Prøv noe", text: "Telefon, kor eller robot. Trykk en gang til for å angre.", icon: WandSparkles },
   { id: "bilde", title: "Bilde og lyd", text: "Film og mikrofon samtidig.", icon: Video },
   { id: "sending", title: "Sending", text: "Tittel og tekst oppå bildet. Ingenting går ut.", icon: Radio },
-  { id: "koble", title: "Koble bilde", text: "OBS, Prism eller videosamtale. De sender.", icon: Cast },
+  { id: "koble", title: "Koble bilde", text: "OBS eller Prism. Én kanal, eller seks til åtte.", icon: Cast },
   { id: "filmklipp", title: "Klipp filmen", text: "Kutt endene, eller del den i TikTok- og Instagram-lengder.", icon: Scissors },
   { id: "filmlagre", title: "Lagre filmen", text: "WebM eller MP4, hvis nettleseren kan skrive det.", icon: Share2 },
   { id: "monitor", title: "Sjekk mikrofon", text: "Viser om lyden er for svak eller for sterk.", icon: Headphones },

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0a1128;
-  --color-raised: #121a33;
-  --color-surface: #141c36;
-  --color-surface-2: #1a3044;
-  --color-line: #2a3554;
-  --color-fg: #f4efea;
-  --color-muted: #b7c0d4;
-  --color-lamp: #2ec8e6;
-  --color-crystal: #2ec8e6;
-  --color-ink: #0a1128;
-  --color-gold: #d4a24a;
-  --color-violet: #6c4dff;
-  --color-signal: #e23b55;
-  --color-signal-ink: #ffffff;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #100c09;
+  --color-raised: #1a1410;
+  --color-surface: #221a15;
+  --color-surface-2: #2e241c;
+  --color-line: #403328;
+  --color-fg: #f3eadf;
+  --color-muted: #c4b3a4;
+  --color-lamp: #e4a23a;
+  --color-crystal: #e4a23a;
+  --color-ink: #100c09;
+  --color-gold: #e4a23a;
+  --color-violet: #8a3a32;
+  --color-signal: #d64532;
+  --color-signal-ink: #fff8f2;
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 0.375rem;
 }
@@ -27,7 +27,9 @@
   }
   body {
     font-family: var(--font-sans);
-    background: var(--color-bg);
+    background:
+      radial-gradient(80% 28% at 50% -8%, #3a2414 0%, transparent 70%),
+      var(--color-bg);
     color: var(--color-fg);
     min-height: 100dvh;
     line-height: 1.5;
@@ -37,7 +39,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
     text-wrap: balance;
   }
   p {
@@ -62,14 +64,7 @@
 
 .crystal-rule {
   height: 3px;
-  background: linear-gradient(90deg, var(--color-lamp), var(--color-gold) 52%, var(--color-violet), var(--color-lamp));
-  background-size: 200% 100%;
-  animation: crystal-drift 14s linear infinite;
-}
-@keyframes crystal-drift {
-  to {
-    background-position: 200% 0;
-  }
+  background: linear-gradient(90deg, #8a3a32, var(--color-gold) 46%, #f3eadf 78%, var(--color-signal));
 }
 
 .signal-path svg {

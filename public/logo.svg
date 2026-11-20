@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96">
-  <rect width="420" height="96" fill="#0A1128"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 96">
+  <rect width="460" height="96" fill="#100C09"/>
   <image href="/mark.jpg" x="6" y="6" width="84" height="84"/>
-  <text x="108" y="58" fill="#F4EFEA" font-family="Montserrat, sans-serif" font-size="32" font-weight="500">ThorBragi</text>
+  <text x="108" y="46" fill="#F3EADF" font-family="Oswald, sans-serif" font-size="28" font-weight="500" letter-spacing="2">BONDOVA</text>
+  <text x="108" y="74" fill="#E4A23A" font-family="Oswald, sans-serif" font-size="16" font-weight="500" letter-spacing="6">STUDIOS</text>
 </svg>

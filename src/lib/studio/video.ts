@@ -71,15 +71,15 @@ function drawCover(
 
 function drawCaption(ctx: CanvasRenderingContext2D, width: number, height: number, title: string, line: string) {
   const bar = Math.round(height * 0.16);
-  ctx.fillStyle = "rgba(10, 17, 40, 0.82)";
+  ctx.fillStyle = "rgba(16, 12, 9, 0.86)";
   ctx.fillRect(0, height - bar, width, bar);
-  ctx.fillStyle = "#2ec8e6";
+  ctx.fillStyle = "#e4a23a";
   ctx.fillRect(0, height - bar, Math.max(4, Math.round(width * 0.008)), bar);
-  ctx.fillStyle = "#f4efea";
-  ctx.font = `500 ${Math.round(width * 0.04)}px Montserrat, sans-serif`;
+  ctx.fillStyle = "#f3eadf";
+  ctx.font = `500 ${Math.round(width * 0.04)}px Oswald, sans-serif`;
   ctx.fillText(title.slice(0, 42), Math.round(width * 0.04), height - bar + bar * 0.42);
   if (!line) return;
-  ctx.fillStyle = "#f4efea";
+  ctx.fillStyle = "#f3eadf";
   ctx.font = `400 ${Math.round(width * 0.03)}px Inter, sans-serif`;
   ctx.fillText(line.slice(0, 64), Math.round(width * 0.04), height - bar + bar * 0.76);
 }

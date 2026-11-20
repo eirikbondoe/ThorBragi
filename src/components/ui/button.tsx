@@ -7,7 +7,7 @@ const styles = cva(
   {
     variants: {
       variant: {
-        primary: "bg-fg text-ink",
+        primary: "bg-gold text-ink",
         quiet: "border border-line bg-surface text-fg",
         ghost: "bg-transparent text-muted",
         signal: "bg-signal text-signal-ink",

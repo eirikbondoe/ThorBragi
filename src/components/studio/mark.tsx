@@ -17,9 +17,14 @@ export function Logo({ large = false }: { large?: boolean }) {
     <span className={large ? "flex items-center gap-4" : "inline-flex items-center gap-2"}>
       <Mark className={large ? "h-20 w-20 shrink-0" : "h-12 w-12 shrink-0"} />
       <span className="min-w-0">
-        <h1 className={large ? "font-display text-4xl leading-none" : "font-display text-base leading-none"}>ThorBragi</h1>
+        <h1 className={large ? "font-display text-4xl leading-none tracking-[0.04em] uppercase" : "font-display text-sm leading-none tracking-[0.08em] uppercase"}>
+          Bondova
+        </h1>
+        <p className={large ? "mt-1 font-display text-sm tracking-[0.28em] text-gold uppercase" : "font-display text-[10px] tracking-[0.22em] text-gold uppercase"}>
+          Studios
+        </p>
         {large ? (
-          <p className="mt-2 text-xs font-medium tracking-widest text-muted uppercase">Bondova · Bondø Human AI</p>
+          <p className="mt-2 text-xs font-medium tracking-widest text-muted uppercase">Bondø Human AI</p>
         ) : null}
       </span>
     </span>
