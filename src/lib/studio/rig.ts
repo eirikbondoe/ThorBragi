@@ -47,14 +47,14 @@ export const GOALS: { id: Goal; label: string; text: string }[] = [
   { id: "hore", label: "Høre oss", text: "Lyden i høyttalerne. Ingenting tas opp." },
   { id: "stemme", label: "Ta opp stemme", text: "Én mikrofon. Snakke eller synge." },
   { id: "gitar", label: "Ta opp gitar og stemme", text: "Begge samtidig." },
-  { id: "karaoke", label: "YouTube-karaoke på iPad", text: "Videoen med tekst blir på iPaden. Dette oppsettet heter Evensenmodus." },
+  { id: "karaoke", label: "YouTube-karaoke på iPad", text: "Videoen med tekst blir på iPaden." },
   { id: "film", label: "Filme", text: "Bilde og lyd som hører sammen." },
   { id: "samtale", label: "Snakke i en samtale", text: "Video eller telefon. Én lyd, ikke to." },
 ];
 
 export const PIECES: Piece[] = [
   { id: "telefon", kind: "vert", name: "Telefon", into: "Lyden skal inn i telefonen.", note: "Mikrofonen sitter som regel ved ladeporten." },
-  { id: "ipad", kind: "vert", name: "iPad med YouTube-karaoke", into: "Videoen med tekst blir på skjermen. Lyden går i AUX.", note: "Eget valg i oppsettet. Bluetooth av. Dette er starten på Evensenmodus." },
+  { id: "ipad", kind: "vert", name: "iPad med YouTube-karaoke", into: "Videoen med tekst blir på skjermen. Lyden går i AUX.", note: "Eget valg i oppsettet. Bluetooth av." },
   { id: "data", kind: "vert", name: "Datamaskin", into: "Lyden skal inn i en USB-port.", note: "Etter at du har plugget i, må du velge den enheten som inngang." },
   { id: "mic-innebygd", kind: "mikrofon", name: "Mikrofonen i telefonen", into: "Sitter allerede i telefonen.", note: "Pek den mot munnen. En lomme demper den." },
   { id: "mic-usb", kind: "mikrofon", name: "USB-mikrofon", into: "USB rett i datamaskinen, eller i telefonen hvis kontakten passer.", note: "Den trenger ikke et eget lydkort. Den er lydkortet." },
@@ -205,7 +205,7 @@ export const GUIDES: Guide[] = [
   },
   {
     id: "peavey-karaoke",
-    title: "Evensenmodus",
+    title: "iPad-karaoke",
     goals: ["karaoke", "hore", "gitar", "stemme"],
     needs: ["peavey-mp400", "peavey-hoyttaler", "ipad"],
     result: "iPaden spiller videoen med tekst. Gitar og mikrofon går i hver sin kanal. Lyden kommer i begge Peavey-høyttalerne.",

@@ -25,10 +25,10 @@ type View = "home" | "katalog" | "guider" | "bygger" | "feil" | "guide" | "prove
 
 const ORDER: GearKind[] = ["vert", "mikrofon", "lydkort", "mikser", "hoyttaler", "kamera", "adapter", "hodetelefon"];
 
-const EVENSEN = ["ipad", "peavey-mp400", "peavey-hoyttaler", "mic-xlr"];
+const KARAOKE = ["ipad", "peavey-mp400", "peavey-hoyttaler", "mic-xlr"];
 
 const ASK: Record<Goal, string[]> = {
-  karaoke: EVENSEN,
+  karaoke: KARAOKE,
   hore: ["mic-xlr", "mic-usb", "mic-innebygd", "peavey-mp400", "peavey-hoyttaler", "headset", "telefon"],
   stemme: ["mic-xlr", "mic-usb", "mic-innebygd", "lydkort", "telefon", "data", "peavey-mp400"],
   gitar: ["mic-xlr", "lydkort", "peavey-mp400", "peavey-hoyttaler", "ipad", "data", "telefon"],
@@ -294,7 +294,7 @@ export function Rig({ footer, go }: { footer?: ReactNode; go?: (job: JobId) => v
                     setBuilt(false);
                     if (item.id === "karaoke") {
                       setOwned((current) => {
-                        const next = [...new Set([...current, ...EVENSEN])];
+                        const next = [...new Set([...current, ...KARAOKE])];
                         saveOwned(next);
                         return next;
                       });
@@ -324,7 +324,7 @@ export function Rig({ footer, go }: { footer?: ReactNode; go?: (job: JobId) => v
             <h3 className="mt-4 font-medium">Hva har dere her?</h3>
             <Info>
               {goal === "karaoke"
-                ? "Evensenmodus bruker disse. De er huket av. Ta bort det som ikke stemmer."
+                ? "iPad-karaoke bruker disse. De er huket av. Ta bort det som ikke stemmer."
                 : "Trykk på det dere har. Lys kant betyr valgt. Du trenger ikke alt."}
             </Info>
             <div className="mt-3 grid gap-2">
@@ -390,7 +390,7 @@ export function Rig({ footer, go }: { footer?: ReactNode; go?: (job: JobId) => v
         className="mt-4 w-full rounded-md border border-lamp bg-surface-2 p-4 text-left"
       >
         <p className="text-xs font-medium tracking-widest text-muted uppercase">Oppsett</p>
-        <p className="mt-1 font-display text-3xl">Evensenmodus</p>
+        <p className="mt-1 font-display text-3xl">iPad-karaoke</p>
         <p className="mt-2 text-sm">iPad med YouTube-karaoke, gitar og mikrofon inn i Peavey MP 400.</p>
         <Path items={PATH} />
       </button>

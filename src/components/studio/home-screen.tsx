@@ -61,10 +61,7 @@ export function HomeScreen() {
                   <p>En dag vi var hjemme hos han sa han at han hadde mikrofon, gitar, pc og en slags mikser, men han ante ikke hvordan han skulle sette det sammen som et slags studiomiksebord.</p>
                   <p>Bragi er den norrøne guden for diktning, sang og det som blir sagt så det sitter. Ordet bragr betyr både poesi og «den fremste».</p>
                   <p>Thor har hendene: gitar, skate, snowboard, bowling, biljard, frisbeegolf og kampsport. Han hadde allerede mikrofon, gitar, PC og mikser. Det som manglet, var noen som fikk det til å henge sammen.</p>
-                  <h3 className="pt-2 font-display text-lg tracking-wide uppercase">Opprinnelsen</h3>
-                  <p>Etterpå var jeg hos klubbkompisen min fra B-30, Frode Evensen. Han hadde akkurat samme problem, bare med annet utstyr. Det samme gjaldt eks-kjæresten. Da måtte det bli en app som gjør artistdrømmen enklere.</p>
-                  <p>Bondova Studios er det stykket. Ikke et nytt talent, men stemmen som gjør det de allerede kan, til noe man kan høre og ta vare på.</p>
-                  <p>Kven kveit? Kanskje vi får en ny Michael Jackson?</p>
+                  <p>Bondova Studios er det stykket. Ikke et nytt talent, men stemmen som gjør det han allerede kan, til noe man kan høre og ta vare på.</p>
                 </div>
               </details>
               <div className="mb-2 mt-8 flex items-baseline justify-between">
