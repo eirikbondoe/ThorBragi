@@ -9,7 +9,7 @@ type Target = "obs" | "prism" | "flere" | "samtale" | "direkte";
 const TARGETS: { id: Target; label: string; text: string }[] = [
   { id: "obs", label: "OBS Studio", text: "Teksten som et gjennomsiktig lag oppå kameraet ditt." },
   { id: "prism", label: "Prism", text: "Samme lag på telefon eller PC. Prism tar skjermen og sender." },
-  { id: "flere", label: "Seks til åtte kanaler", text: "Samme bilde til flere steder på én gang. Bondova Studios sender ikke." },
+  { id: "flere", label: "Seks til åtte kanaler", text: "Samme bilde til flere steder på én gang. ThorSound sender ikke." },
   { id: "samtale", label: "Videosamtale", text: "Meet, Zoom eller Discord. Teksten kan ligge oppå samtalen." },
   { id: "direkte", label: "Én kanal", text: "YouTube eller ett annet sted. OBS eller Prism sender." },
 ];
@@ -81,7 +81,7 @@ export function KoblePanel({ song }: { song: Song }) {
     <section>
       <PanelHead
         title="Koble bilde"
-        lede="OBS eller Prism sender. Bondova Studios gir dem teksten. Seks til åtte kanaler bruker samme tekstlag."
+        lede="OBS eller Prism sender. ThorSound gir dem teksten. Seks til åtte kanaler bruker samme tekstlag."
       />
       <div className="grid gap-2">
         {TARGETS.map((item) => {
@@ -145,12 +145,12 @@ export function KoblePanel({ song }: { song: Song }) {
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">
           <li>Koble teksten til OBS eller Prism, som over.</li>
           <li>Der velger du YouTube eller en annen kanal og trykker send.</li>
-          <li>Bondova Studios ber ikke om strømmenøkkel, og sender ikke selv.</li>
+          <li>ThorSound ber ikke om strømmenøkkel, og sender ikke selv.</li>
         </ol>
       ) : null}
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button onClick={() => window.open(pictureUrl, "lydvenn-bilde", "width=1280,height=720")}>Åpne bildet</Button>
+        <Button onClick={() => window.open(pictureUrl, "thorsound-bilde", "width=1280,height=720")}>Åpne bildet</Button>
         <Button variant="quiet" onClick={() => void copy(target === "obs" ? obsUrl : pictureUrl)}>
           {copied ? "Kopiert" : target === "obs" ? "Kopier tekstlag" : "Kopier lenken"}
         </Button>
