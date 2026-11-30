@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Circle, Play, Square } from "lucide-react";
 import { producerAdvice } from "@/lib/studio/advice";
@@ -6,10 +6,11 @@ import { hydrateStudio, songDuration, useStudio } from "@/lib/studio/store";
 import type { JobId } from "@/lib/studio/types";
 import { formatTime } from "./bits";
 import { JOB_GROUPS, JOBS } from "./jobs";
-import { JobPanel } from "./panels";
 import { Shell } from "./shell";
 import { useEngine } from "./use-engine";
 import { LyricLink } from "./lyric-link";
+
+const JobPanel = lazy(() => import("./panels").then((mod) => ({ default: mod.JobPanel })));
 
 export function StudioScreen({ id }: { id: string }) {
   const [ready, setReady] = useState(false);
@@ -90,15 +91,17 @@ export function StudioScreen({ id }: { id: string }) {
               Tilbake
             </button>
             <div className="panel-in rounded-md border border-line bg-raised p-4">
-              <JobPanel
-                job={job}
-                song={song}
-                engine={engine}
-                snap={snap}
-                focusId={focusId}
-                setFocusId={setFocusId}
-                go={setJob}
-              />
+              <Suspense fallback={<p className="text-sm text-muted">Åpner…</p>}>
+                <JobPanel
+                  job={job}
+                  song={song}
+                  engine={engine}
+                  snap={snap}
+                  focusId={focusId}
+                  setFocusId={setFocusId}
+                  go={setJob}
+                />
+              </Suspense>
             </div>
           </>
         ) : (

@@ -38,69 +38,58 @@ export function HomeScreen() {
   return (
     <Shell>
       <main className="flex flex-1 flex-col px-5 pb-10">
-        <Rig
-          footer={
-            <section className="mt-8">
-              <details className="rounded-md border border-line bg-raised px-4 py-3">
-                <summary className="cursor-pointer font-medium">Om appen</summary>
-                <div className="mt-3 space-y-3 text-sm text-muted">
-                  <p>ThorSound er et hjemmestudio i nettleseren. Du har utstyret. Appen viser hvordan det kobles, og sier ifra når lyden er sterk nok til å tas opp.</p>
-                  <p>Utstyr. Du velger mikrofon, lydkort, mikser, kamera, adapter og hodetelefoner. Deretter får du en oppskrift for det oppsettet, og hjelp hvis det er stille.</p>
-                  <p>Opptak. Test inngangen først. Måleren skal ligge mellom -12 og -6. Du kan telle fire slag, eller starte med en gang. Du kan ta opp flere spor, sette tempo og klikk, lage en loop, stemme, og la teksten følge sangen med akkorder under.</p>
-                  <p>Etterpå. Du kan kutte endene, fade inn og ut, og løfte et spor så det sterkeste ligger rundt -6. Du kan også sette styrke, tone, jevnhet, rom og ekko. Ferdig lyd er et lett løft. Den redder ikke et dårlig opptak. Trommer passer bare hvis du spilte mot klikk. Støy i en samtale kan dempes, og talen kan skrives ut som tekst.</p>
-                  <p>Lagring. WAV er urørt, til å jobbe videre med. MP3 for YouTube løftes mot omtrent -14 LUFS, og toppen holdes under -1.</p>
-                  <p>Bilde og deling. Du kan ta opp video, og dele en lang film i lengder for TikTok, Instagram og Shorts. En tekstkode lar en annen synge med. OBS og videosamtale får teksten og tittelen. Seks til åtte kanaler settes i OBS. ThorSound sender ikke selv.</p>
-                  <p>Utkast. Korte lydfiler kan bli et utkast til sang eller rap. To bilder kan bli et utkast til musikkvideo. Du hører og ser resultatet før du bruker det.</p>
-                </div>
-              </details>
-              <details className="mt-3 rounded-md border border-line bg-raised px-4 py-3">
-                <summary className="cursor-pointer font-medium">Om Thor</summary>
-                <div className="mt-3 space-y-3 text-sm">
-                  <p>Jeg har en god kamerat som heter Thor. Ettersom jeg hadde begynt å fylle gaps i andre programmeringer, ble også tankesettet formet. Hva skal til for å automatisere det der?</p>
-                  <p>Thor er en utmerket gitarist, bowlingspiller, biljardspiller, skater, snowboarder, gitarspiller og frisbeegolfspiller. Ikke er han så verst på kampsport heller.</p>
-                  <p>En dag vi var hjemme hos han sa han at han hadde mikrofon, gitar, pc og en slags mikser, men han ante ikke hvordan han skulle sette det sammen som et slags studiomiksebord.</p>
-                  <p>Bragi er den norrøne guden for diktning, sang og det som blir sagt så det sitter. Ordet bragr betyr både poesi og «den fremste».</p>
-                  <p>Thor har hendene: gitar, skate, snowboard, bowling, biljard, frisbeegolf og kampsport. Han hadde allerede mikrofon, gitar, PC og mikser. Det som manglet, var noen som fikk det til å henge sammen.</p>
-                  <p>ThorSound er det stykket. Ikke et nytt talent, men stemmen som gjør det han allerede kan, til noe man kan høre og ta vare på.</p>
-                </div>
-              </details>
-              <div className="mb-2 mt-8 flex items-baseline justify-between">
-                <h2 className="text-xs font-medium tracking-widest text-muted uppercase">Når lyden virker</h2>
-                <span className="text-xs text-muted tabular-nums">{ready ? list.length : ""}</span>
-              </div>
-              <div className="mb-3 flex flex-wrap gap-2">
-                <Button variant="quiet" onClick={create}>
-                  Ny låt
-                </Button>
-                <Button variant="quiet" onClick={() => setJoining((open) => !open)}>
-                  Tekstkode
-                </Button>
-              </div>
-              {joining ? (
-                <form className="panel-in mb-3 space-y-3 rounded-md border border-line bg-raised p-4" onSubmit={join}>
-                  <label className="block text-sm text-muted" htmlFor="room-code">
-                    Koden fra den som spiller
-                  </label>
-                  <input
-                    id="room-code"
-                    aria-label="Kode"
-                    value={code}
-                    autoCapitalize="characters"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    maxLength={4}
-                    onChange={(event) => setCode(event.target.value.toUpperCase())}
-                    className="code-mark w-full min-h-14 rounded-md border border-line bg-surface text-center font-display text-4xl"
-                  />
-                  <Button size="lg" className="w-full" type="submit" disabled={code.replace(/[^A-Za-z0-9]/g, "").length !== 4}>
-                    Se teksten
-                  </Button>
-                </form>
-              ) : null}
-              <div className="overflow-hidden rounded-md border border-line bg-raised">
+        <section className="mb-6">
+          <p className="text-sm text-muted">Spill. Syng. Ta opp.</p>
+          <Button size="lg" className="mt-3 w-full" onClick={create}>
+            Ta opp
+          </Button>
+          {ready && list[0] ? (
+            <Button
+              variant="quiet"
+              size="lg"
+              className="mt-2 w-full"
+              onClick={() => void navigate({ to: "/sang/$id", params: { id: list[0]!.id } })}
+            >
+              Fortsett {list[0].title || "siste låt"}
+            </Button>
+          ) : null}
+        </section>
+
+        <section>
+          <div className="mb-2 flex items-baseline justify-between">
+            <h2 className="text-xs font-medium tracking-widest text-muted uppercase">Låtene</h2>
+            <span className="text-xs text-muted tabular-nums">{ready ? list.length : ""}</span>
+          </div>
+          <div className="mb-3 flex flex-wrap gap-2">
+            <Button variant="quiet" onClick={() => setJoining((open) => !open)}>
+              Tekstkode
+            </Button>
+          </div>
+          {joining ? (
+            <form className="panel-in mb-3 space-y-3 rounded-md border border-line bg-raised p-4" onSubmit={join}>
+              <label className="block text-sm text-muted" htmlFor="room-code">
+                Koden fra den som spiller
+              </label>
+              <input
+                id="room-code"
+                aria-label="Kode"
+                value={code}
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+                maxLength={4}
+                onChange={(event) => setCode(event.target.value.toUpperCase())}
+                className="code-mark w-full min-h-14 rounded-md border border-line bg-surface text-center font-display text-4xl"
+              />
+              <Button size="lg" className="w-full" type="submit" disabled={code.replace(/[^A-Za-z0-9]/g, "").length !== 4}>
+                Se teksten
+              </Button>
+            </form>
+          ) : null}
+          <div className="overflow-hidden rounded-md border border-line bg-raised">
             {!ready ? <p className="px-4 py-6 text-sm text-muted">Henter låtene…</p> : null}
             {ready && list.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-muted">Ingen låter ennå. Koble utstyret først.</p>
+              <p className="px-4 py-6 text-sm text-muted">Ingen låter ennå. Trykk Ta opp.</p>
             ) : null}
             <ul>
               {list.map((song) => {
@@ -149,7 +138,35 @@ export function HomeScreen() {
                 );
               })}
             </ul>
-              </div>
+          </div>
+        </section>
+
+        <Rig
+          footer={
+            <section className="mt-8">
+              <details className="rounded-md border border-line bg-raised px-4 py-3">
+                <summary className="cursor-pointer font-medium">Om appen</summary>
+                <div className="mt-3 space-y-3 text-sm text-muted">
+                  <p>ThorSound er et hjemmestudio i nettleseren. Du har utstyret. Appen viser hvordan det kobles, og sier ifra når lyden er sterk nok til å tas opp.</p>
+                  <p>Utstyr. Du velger mikrofon, lydkort, mikser, kamera, adapter og hodetelefoner. Deretter får du en oppskrift for det oppsettet, og hjelp hvis det er stille.</p>
+                  <p>Opptak. Test inngangen først. Måleren skal ligge mellom -12 og -6. Du kan telle fire slag, eller starte med en gang. Du kan ta opp flere spor, sette tempo og klikk, lage en loop, stemme, og la teksten følge sangen med akkorder under.</p>
+                  <p>Etterpå. Du kan kutte endene, fade inn og ut, og løfte et spor så det sterkeste ligger rundt -6. Du kan også sette styrke, tone, jevnhet, rom og ekko. Ferdig lyd er et lett løft. Den redder ikke et dårlig opptak. Trommer passer bare hvis du spilte mot klikk. Støy i en samtale kan dempes, og talen kan skrives ut som tekst.</p>
+                  <p>Lagring. WAV er urørt, til å jobbe videre med. MP3 for YouTube løftes mot omtrent -14 LUFS, og toppen holdes under -1.</p>
+                  <p>Bilde og deling. Du kan ta opp video, og dele en lang film i lengder for TikTok, Instagram og Shorts. En tekstkode lar en annen synge med. OBS og videosamtale får teksten og tittelen. Seks til åtte kanaler settes i OBS. ThorSound sender ikke selv.</p>
+                  <p>Utkast. Korte lydfiler kan bli et utkast til sang eller rap. To bilder kan bli et utkast til musikkvideo. Du hører og ser resultatet før du bruker det.</p>
+                </div>
+              </details>
+              <details className="mt-3 rounded-md border border-line bg-raised px-4 py-3">
+                <summary className="cursor-pointer font-medium">Om Thor</summary>
+                <div className="mt-3 space-y-3 text-sm">
+                  <p>Jeg har en god kamerat som heter Thor. Ettersom jeg hadde begynt å fylle gaps i andre programmeringer, ble også tankesettet formet. Hva skal til for å automatisere det der?</p>
+                  <p>Thor er en utmerket gitarist, bowlingspiller, biljardspiller, skater, snowboarder, gitarspiller og frisbeegolfspiller. Ikke er han så verst på kampsport heller.</p>
+                  <p>En dag vi var hjemme hos han sa han at han hadde mikrofon, gitar, pc og en slags mikser, men han ante ikke hvordan han skulle sette det sammen som et slags studiomiksebord.</p>
+                  <p>Bragi er den norrøne guden for diktning, sang og det som blir sagt så det sitter. Ordet bragr betyr både poesi og «den fremste».</p>
+                  <p>Thor har hendene: gitar, skate, snowboard, bowling, biljard, frisbeegolf og kampsport. Han hadde allerede mikrofon, gitar, PC og mikser. Det som manglet, var noen som fikk det til å henge sammen.</p>
+                  <p>ThorSound er det stykket. Ikke et nytt talent, men stemmen som gjør det han allerede kan, til noe man kan høre og ta vare på.</p>
+                </div>
+              </details>
             </section>
           }
         />
