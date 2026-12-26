@@ -1,8 +1,8 @@
-import { S as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { Y as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/mark-B4inB7NG.js
+//#region node_modules/.nitro/vite/services/ssr/assets/mark-B_LUwk5P.js
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
 	return twMerge(clsx(inputs));
@@ -10,7 +10,7 @@ function cn(...inputs) {
 var styles = cva("inline-flex items-center justify-center gap-2 rounded-md font-medium transition-[color,background-color,border-color,scale] duration-150 active:not-disabled:scale-[0.96] disabled:pointer-events-none disabled:opacity-40", {
 	variants: {
 		variant: {
-			primary: "bg-fg text-ink",
+			primary: "bg-gold text-ink",
 			quiet: "border border-line bg-surface text-fg",
 			ghost: "bg-transparent text-muted",
 			signal: "bg-signal text-signal-ink",
@@ -622,42 +622,32 @@ function TrackChips({ song, trackId, onPick }) {
 }
 function Mark({ className = "h-12 w-12" }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-		src: "/mark.jpg",
+		src: "/mark.png",
 		alt: "",
 		className: `${className} rounded-md object-cover`
 	});
 }
 function BondovaMark() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-		className: "inline-flex max-w-[11rem] flex-col items-end gap-1 text-right",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "font-display text-xs font-medium tracking-[0.22em] uppercase",
-				children: "Bondova"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "crystal-rule block h-px w-full",
-				"aria-hidden": true
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "text-[11px] leading-tight text-muted",
-				children: "Mennesker og muligheter."
-			})
-		]
+		className: "inline-flex items-center gap-2",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mark, { className: "h-7 w-7" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "text-[11px] leading-tight text-muted",
+			children: "en del av BONDOVA"
+		})]
 	});
 }
 function Logo({ large = false }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 		className: large ? "flex items-center gap-4" : "inline-flex items-center gap-2",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mark, { className: large ? "h-20 w-20 shrink-0" : "h-12 w-12 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mark, { className: large ? "h-16 w-16 shrink-0" : "h-10 w-10 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 			className: "min-w-0",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-				className: large ? "font-display text-4xl leading-none" : "font-display text-base leading-none",
-				children: "ThorBragi"
-			}), large ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-2 text-xs font-medium tracking-widest text-muted uppercase",
-				children: "Bondova · Bondø Human AI"
-			}) : null]
+				className: large ? "font-display text-4xl leading-none tracking-tight" : "font-display text-lg leading-none tracking-tight",
+				children: "ThorSound"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-0.5 text-[10px] tracking-[0.16em] text-muted uppercase",
+				children: "en del av Bondova"
+			})]
 		})]
 	});
 }
