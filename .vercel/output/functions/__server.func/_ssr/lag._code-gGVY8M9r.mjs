@@ -1,8 +1,8 @@
 import { o as __toESM } from "../_runtime.mjs";
-import { S as require_jsx_runtime, Y as require_react } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as Route$2 } from "./router-prTfFpa-.mjs";
-import { a as isLyricCue, c as roomId, u as useP2PRoom } from "./lyric-link-DGOpMYJR.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/lag._code-CpoEqIqf.js
+import { J as require_react, Y as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { a as isLyricCue, c as roomId, u as useP2PRoom } from "./lyric-link-Cd225CpH.mjs";
+import { i as Route$2 } from "./router-DmqAseqw.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/lag._code-gGVY8M9r.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function OverlayScreen({ code }) {

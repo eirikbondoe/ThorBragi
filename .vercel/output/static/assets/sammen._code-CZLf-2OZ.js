@@ -1,0 +1,1 @@
+import{s as e}from"./link-C23zRXmf.js";import{n as t}from"./index-BCLWrTQA.js";import{t as n}from"./lyric-link-dy9mSl3t.js";var r=e();function i(){let{code:e}=t.useParams();return(0,r.jsx)(n,{code:e})}export{i as component};

@@ -1,8 +1,8 @@
 import { o as __toESM } from "../_runtime.mjs";
-import { S as require_jsx_runtime, Y as require_react, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { J as require_react, Y as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { n as Button } from "./mark-B_LUwk5P.mjs";
 import { A as ChevronLeft } from "../_libs/lucide-react.mjs";
-import { a as Logo, n as Button, t as BondovaMark } from "./mark-B4inB7NG.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/shell-qQgO9_d-.js
+//#region node_modules/.nitro/vite/services/ssr/assets/rig-screen-DDmvAE3C.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var KIND_LABEL = {
@@ -34,7 +34,7 @@ var GOALS = [
 	{
 		id: "karaoke",
 		label: "YouTube-karaoke på iPad",
-		text: "Videoen med tekst blir på iPaden. Dette oppsettet heter Evensenmodus."
+		text: "Videoen med tekst blir på iPaden."
 	},
 	{
 		id: "film",
@@ -60,7 +60,7 @@ var PIECES = [
 		kind: "vert",
 		name: "iPad med YouTube-karaoke",
 		into: "Videoen med tekst blir på skjermen. Lyden går i AUX.",
-		note: "Eget valg i oppsettet. Bluetooth av. Dette er starten på Evensenmodus."
+		note: "Eget valg i oppsettet. Bluetooth av."
 	},
 	{
 		id: "data",
@@ -489,7 +489,7 @@ var GUIDES = [
 	},
 	{
 		id: "peavey-karaoke",
-		title: "Evensenmodus",
+		title: "iPad-karaoke",
 		goals: [
 			"karaoke",
 			"hore",
@@ -775,14 +775,14 @@ var ORDER = [
 	"adapter",
 	"hodetelefon"
 ];
-var EVENSEN = [
+var KARAOKE = [
 	"ipad",
 	"peavey-mp400",
 	"peavey-hoyttaler",
 	"mic-xlr"
 ];
 var ASK = {
-	karaoke: EVENSEN,
+	karaoke: KARAOKE,
 	hore: [
 		"mic-xlr",
 		"mic-usb",
@@ -1157,7 +1157,7 @@ function Rig({ footer, go }) {
 							setGoal(item.id);
 							setBuilt(false);
 							if (item.id === "karaoke") setOwned((current) => {
-								const next = [.../* @__PURE__ */ new Set([...current, ...EVENSEN])];
+								const next = [.../* @__PURE__ */ new Set([...current, ...KARAOKE])];
 								saveOwned(next);
 								return next;
 							});
@@ -1193,7 +1193,7 @@ function Rig({ footer, go }) {
 					className: "mt-4 font-medium",
 					children: "Hva har dere her?"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { children: goal === "karaoke" ? "Evensenmodus bruker disse. De er huket av. Ta bort det som ikke stemmer." : "Trykk på det dere har. Lys kant betyr valgt. Du trenger ikke alt." }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { children: goal === "karaoke" ? "iPad-karaoke bruker disse. De er huket av. Ta bort det som ikke stemmer." : "Trykk på det dere har. Lys kant betyr valgt. Du trenger ikke alt." }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "mt-3 grid gap-2",
 					children: choices.map((id) => {
@@ -1284,7 +1284,7 @@ function Rig({ footer, go }) {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-1 font-display text-3xl",
-					children: "Evensenmodus"
+					children: "iPad-karaoke"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-2 text-sm",
@@ -1364,24 +1364,5 @@ function Path({ items }) {
 		}, item))
 	});
 }
-function Shell({ children, back }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "mx-auto flex min-h-dvh w-full max-w-3xl flex-col",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-			className: "sticky top-0 z-20 bg-bg/95 px-5 pt-2 backdrop-blur-sm",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "crystal-rule -mx-5 mb-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center justify-between gap-3 pb-3",
-				children: [back ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-					to: back.to,
-					className: "inline-flex min-h-11 items-center gap-1 text-sm text-muted",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, {
-						className: "size-4",
-						"aria-hidden": true
-					}), back.label]
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Logo, {}), back ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Logo, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BondovaMark, {})]
-			})]
-		}), children]
-	});
-}
 //#endregion
-export { Shell as n, Rig as t };
+export { Rig as t };

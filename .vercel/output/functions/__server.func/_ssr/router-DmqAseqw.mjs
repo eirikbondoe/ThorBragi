@@ -1,8 +1,8 @@
 import { o as __toESM } from "../_runtime.mjs";
-import { S as require_jsx_runtime, Y as require_react, _ as createFileRoute, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, x as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
+import { J as require_react, Y as require_jsx_runtime, _ as createFileRoute, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, x as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { s as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as number, c as union, i as literal, l as unknown, n as _enum, o as object, r as discriminatedUnion, s as string, t as number$1 } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-prTfFpa-.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-DmqAseqw.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -306,8 +306,8 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-bNJZGhfI.css";
-var APP_NAME = "ThorBragi";
+var styles_default = "/assets/styles-AZ2XTdwt.css";
+var APP_NAME = "ThorSound";
 var Route$6 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -319,18 +319,18 @@ var Route$6 = createRootRoute({
 			{ title: APP_NAME },
 			{
 				name: "description",
-				content: "ThorBragi kobler utstyret du allerede har, til et hjemmestudio som virker."
+				content: "ThorSound kobler utstyret du allerede har, til et hjemmestudio som virker."
 			},
 			{
 				name: "theme-color",
-				content: "#0a1128"
+				content: "#070b16"
 			}
 		],
 		links: [
 			{
 				rel: "icon",
-				type: "image/svg+xml",
-				href: "/favicon.svg"
+				type: "image/png",
+				href: "/mark.png"
 			},
 			{
 				rel: "preconnect",
@@ -343,7 +343,7 @@ var Route$6 = createRootRoute({
 			},
 			{
 				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:ital,wght@0,500;0,600;1,500&display=swap"
+				href: "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@500;600;700&display=swap"
 			},
 			{
 				rel: "stylesheet",
@@ -370,7 +370,7 @@ var Route$6 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$3 = () => import("./routes-CeAGdHb1.mjs");
+var $$splitComponentImporter$3 = () => import("./routes-CoK-iAGB.mjs");
 var Route$5 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$3, "component") });
 /**
 * Migration bookkeeping shared by the two appliers — `scripts/migrate.mjs`
@@ -768,11 +768,11 @@ async function transcribe({ request }) {
 	});
 }
 var Route$3 = createFileRoute("/api/transcribe")({ server: { handlers: { POST: transcribe } } });
-var $$splitComponentImporter$2 = () => import("./lag._code-CpoEqIqf.mjs");
+var $$splitComponentImporter$2 = () => import("./lag._code-gGVY8M9r.mjs");
 var Route$2 = createFileRoute("/lag/$code")({ component: lazyRouteComponent($$splitComponentImporter$2, "component") });
-var $$splitComponentImporter$1 = () => import("./sammen._code-CoOBVJ5T.mjs");
+var $$splitComponentImporter$1 = () => import("./sammen._code-DR3oTrrf.mjs");
 var Route$1 = createFileRoute("/sammen/$code")({ component: lazyRouteComponent($$splitComponentImporter$1, "component") });
-var $$splitComponentImporter = () => import("./sang._id-DYCH3Fen.mjs");
+var $$splitComponentImporter = () => import("./sang._id-B1rZXg9j.mjs").then((n) => n.t);
 var Route = createFileRoute("/sang/$id")({ component: lazyRouteComponent($$splitComponentImporter, "component") });
 var rootRouteChildren = {
 	IndexRoute: Route$5.update({
@@ -815,4 +815,4 @@ function getRouter() {
 	});
 }
 //#endregion
-export { Route$2 as i, Route as n, Route$1 as r, router_exports as t };
+export { __exportAll as a, Route$2 as i, Route as n, Route$1 as r, router_exports as t };
